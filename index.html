@@ -1,34 +1,54 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-  
-  <title>Document</title>
-</head>
-<body>
-  <div class="container-fluid">
-    <div class="container py-5">
-      <div class="border rounded-3 overflow-auto">
-<table class="table table-striped mb-0">
-  <thead>
-    <tr>
-      <th scope="col">S/N</th>
-      <th scope="col">First Name</th>
-      <th scope="col">Last Name</th>
-      <th scope="col">Email</th>
-      <th scope="col">age</th>
-      <th scope="col">Salary</th>
-    </tr>
-  </thead>
-  <tbody id="display">
-   
-  </tbody>
-</table>
-</div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+      crossorigin="anonymous"
+    />
+
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="container py-5">
+        <div class="border rounded-3 overflow-auto">
+          <div class="row m-3 p-2 shadow-sm">
+            <div class="col-6">
+              <input type="text" id="searchBar" class="form-control" />
+            </div>
+            <div class="col-6">
+              <input
+                type="number"
+                placeholder="filter by salary"
+                id="filterBar"
+                class="form-control"
+                onkeyup="filterWorker()"
+              />
+            </div>
+          </div>
+          <table class="table table-striped mb-0">
+            <thead>
+              <tr>
+                <th scope="col">S/N</th>
+                <th scope="col">First Name</th>
+                <th scope="col">Last Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">age</th>
+                <th scope="col">Salary</th>
+              </tr>
+            </thead>
+            <tbody id="display">
+              
+            </tbody>
+          </table>
+          <div class="d-block text-xl-end p-4">Total Salary: <span id="tSalary" class="fw-bold">5000</span></div>
+        </div>
+      </div>
     </div>
-  </div>
-</body>
-<script src="script.js"></script>
+  </body>
+  <script src="script.js"></script>
 </html>

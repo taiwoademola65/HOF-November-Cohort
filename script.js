@@ -64,7 +64,6 @@ const workers = [
   },
 ];
 
-
 // const displayWorks = ()=>{
 //   for(let i=0; i <=workers.length; i++){
 //     display.innerHTML += ` <tr>
@@ -74,58 +73,62 @@ const workers = [
 //       <td>${workers[i].email}</td>
 //       <td>${workers[i].age}</td>
 //       <td>${workers[i].salary}</td>
-     
+
 //     </tr>`
 //   }
 // }
 
-
-const displayWorks=()=>{
-
-  workers.map(
-    
-    (item, i)=>{
+const displayWorks = (data) => {
+  display.innerHTML = "";
+  
+  (data.length > 0 ? data : workers).map((item, i) => {
     display.innerHTML += ` <tr>
-       <th scope="row">${i +1}</th>
-       <td>${item.firstName}</td>
+    <th scope="row">${i + 1}</th>
+    <td>${item.firstName}</td>
        <td>${item.lastName}</td>
        <td>${item.email}</td>
        <td>${item.age}</td>
-      <td>${item.salary}</td>
-     
-     </tr>`
-  }
+       <td>${item.salary}</td>
+       
+     </tr>`;
+  });
+};
+
+displayWorks(workers);
+
+const filterWorker = () => {
+  const maxSalary = filterBar.value;
+
+  const lessThanOther = workers.filter((item, index) => {
+    return item.salary <= Number(maxSalary);
+  });
+
+  console.log(lessThanOther);
+  displayWorks(lessThanOther);
+};
+
+// filterWorker()
+
+const sumSalary = () => {
+  const totalSalary = workers.reduce(
+    (accumulation, item) => item.salary + accumulation,
+    0,
+  );
+
+  console.log(totalSalary);
+  tSalary.innerHTML = totalSalary
+};
+
+sumSalary();
 
 
-)
+const sortData =()=>{
+  const dummy = ['jaye', 'ojo', 'taye', 'ade']
+  const dummy2 = [1,10,3,5,7,12,14]
+  const sorted =  dummy.sort()
+  const sortNum = dummy2.sort((a,b)=>b - a)
+  console.log(sorted, sortNum)
 }
 
-displayWorks()
 
-
-
-const filterWorker=()=>{
- const lessThanOther =  workers.filter(
-
-
-  (item, index)=>{
-  return item.salary <= 450000
- }
-
-)
-
-
-console.log(lessThanOther)
-}
-
-filterWorker()
-
-
-
-const sumSalary =()=>{
- const totalSalary = workers.reduce(((accumulation, item)=> item.salary + accumulation), 0)
-
- console.log(totalSalary)
-}
-
-sumSalary()
+sortData()
