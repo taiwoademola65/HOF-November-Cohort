@@ -132,3 +132,18 @@ const sortData =()=>{
 
 
 sortData()
+
+
+
+
+const searchByName=()=>{
+
+  const searchRegex = new RegExp(searchBar.value, 'gi')
+
+  const searchResult =  workers.filter((item, index)=> searchRegex.test(item.lastName) || searchRegex.test(item.firstName))
+
+
+  console.log(searchResult)
+  displayWorks(searchResult)
+}
+
